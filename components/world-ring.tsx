@@ -30,6 +30,8 @@ export function WorldRing({ active }: { active: boolean }) {
   const rotation = useMotionValue(0)
   const smooth = useSpring(rotation, { stiffness: 80, damping: 25, mass: 1.1 })
   const dragging = useRef(false)
+  const dragStartX = useRef(0)
+  const dragStartRotation = useRef(0)
   const [frontIndex, setFrontIndex] = useState(0)
 
   const tiltX = useTransform(py, [-0.5, 0.5], [10, -6])
@@ -138,10 +140,31 @@ export function WorldRing({ active }: { active: boolean }) {
 
       {/* the cylinder stage */}
       <motion.div
-        className="relative h-full w-full"
-        style={{ perspective: "1400px" }}
+        className="relative h-full w-full select-none"
+        style={{ perspective: "1400px", touchAction: "pan-y" }}
         animate={active ? { opacity: 1 } : { opacity: 0.2 }}
         transition={{ duration: 0.7 }}
+        onPointerDown={(event) => {
+          if ((event.target as HTMLElement).closest("button, a, input, select, textarea")) return
+          dragging.current = true
+          dragStartX.current = event.clientX
+          dragStartRotation.current = rotation.get()
+          event.currentTarget.setPointerCapture(event.pointerId)
+        }}
+        onPointerMove={(event) => {
+          if (!dragging.current) return
+          rotation.set(dragStartRotation.current + (event.clientX - dragStartX.current) * 0.26)
+        }}
+        onPointerUp={(event) => {
+          if (!dragging.current) return
+          dragging.current = false
+          if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+            event.currentTarget.releasePointerCapture(event.pointerId)
+          }
+        }}
+        onPointerCancel={() => {
+          dragging.current = false
+        }}
       >
         <motion.div
           className="absolute left-1/2 top-1/2 h-[300px] w-[220px] preserve-3d sm:h-[380px] sm:w-[300px]"
