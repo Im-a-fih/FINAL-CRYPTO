@@ -45,13 +45,20 @@ export function useLang() {
   return ctx
 }
 
-/** Localised numeral formatting so even the digits speak the active language. */
+/**
+ * Localised number formatting with a deliberate Tunisian financial format in
+ * Arabic: Latin digits, dot grouping and comma decimals (for example 3.250,00).
+ */
 export function useNumberFormat() {
   const { lang } = useLang()
   return useCallback(
     (value: number, opts?: Intl.NumberFormatOptions) => {
-      const locale = lang === "ar" ? "ar-TN-u-nu-latn" : lang === "fr" ? "fr-TN-u-nu-latn" : "en-US-u-nu-latn"
-      return new Intl.NumberFormat(locale, { numberingSystem: "latn", ...opts }).format(value)
+      const locale = lang === "ar" ? "de-DE-u-nu-latn" : lang === "fr" ? "fr-TN-u-nu-latn" : "en-US-u-nu-latn"
+      return new Intl.NumberFormat(locale, {
+        numberingSystem: "latn",
+        useGrouping: true,
+        ...opts,
+      }).format(value)
     },
     [lang],
   )

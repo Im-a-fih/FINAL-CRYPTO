@@ -51,8 +51,7 @@ function WorldSlab({
         rotateZ: active ? 0 : mobile ? (behind ? -2.5 : 2.5) : 0,
         opacity: active ? 1 : behind ? 0 : mobile ? 0.08 : 0.16,
         scale: active ? 1 : behind ? (mobile ? 1.18 : 1.42) : mobile ? 0.82 : 0.88,
-        clipPath: active ? "inset(0% 0% 0% 0%)" : mobile ? "inset(8% 8% 8% 8%)" : "inset(0% 0% 0% 0%)",
-        filter: mobile ? "none" : active ? "blur(0px)" : `blur(${behind ? 22 : 10}px)`,
+        filter: mobile ? "none" : active ? "blur(0px)" : `blur(${behind ? 16 : 8}px)`,
       }}
       transition={reducedMotion
         ? { duration: 0.18 }

@@ -32,7 +32,7 @@ export const dict = {
       language: "Language",
       whatsapp: "WhatsApp Desk",
       live: "Desk Live",
-      world: "World",
+      world: "Page",
       of: "of",
       scrollHint: "Scroll, drag or use arrow keys to travel",
       enter: "Enter",
@@ -54,7 +54,7 @@ export const dict = {
     },
 
     ring: {
-      eyebrow: "World Two",
+      eyebrow: "Page Two",
       title: "The Platform Ring",
       sub: "Drag the cylinder. Every rail we settle against orbits the focal point. Select one to arm the vault.",
       selected: "Armed Rail",
@@ -64,7 +64,7 @@ export const dict = {
     },
 
     floor: {
-      eyebrow: "World Three",
+      eyebrow: "Page Three",
       title: "The Digital Floor",
       manifestoA: "We who stand tall on the floor",
       manifestoB: "do not trade in promises.",
@@ -86,7 +86,7 @@ export const dict = {
     },
 
     calc: {
-      eyebrow: "World Four",
+      eyebrow: "Page Four",
       title: "OTC Control Desk",
       sub: "Enter volume. The tier resolves itself.",
       youSend: "You Send",
@@ -164,7 +164,7 @@ export const dict = {
       language: "Langue",
       whatsapp: "Bureau WhatsApp",
       live: "Bureau actif",
-      world: "Monde",
+      world: "Page",
       of: "sur",
       scrollHint: "Défilez, glissez ou utilisez les flèches pour voyager",
       enter: "Entrer",
@@ -186,7 +186,7 @@ export const dict = {
     },
 
     ring: {
-      eyebrow: "Monde Deux",
+      eyebrow: "Page Deux",
       title: "L’anneau des plateformes",
       sub: "Faites tourner le cylindre. Chaque rail de règlement orbite autour du point focal. Sélectionnez pour armer le coffre.",
       selected: "Rail armé",
@@ -196,7 +196,7 @@ export const dict = {
     },
 
     floor: {
-      eyebrow: "Monde Trois",
+      eyebrow: "Page Trois",
       title: "Le sol numérique",
       manifestoA: "Nous qui tenons debout sur ce sol",
       manifestoB: "ne négocions pas des promesses.",
@@ -218,7 +218,7 @@ export const dict = {
     },
 
     calc: {
-      eyebrow: "Monde Quatre",
+      eyebrow: "Page Quatre",
       title: "Pupitre de contrôle OTC",
       sub: "Entrez le volume. Le palier se résout seul.",
       youSend: "Vous envoyez",
@@ -297,7 +297,7 @@ export const dict = {
       language: "اللغة",
       whatsapp: "مكتب واتساب",
       live: "المكتب خدّام",
-      world: "عالم",
+      world: "صفحة",
       of: "من",
       scrollHint: "دوّر، جرجر ولا استعمل الأسهم باش تتنقل",
       enter: "أدخل",
@@ -319,7 +319,7 @@ export const dict = {
     },
 
     ring: {
-      eyebrow: "العالم الثاني",
+      eyebrow: "الصفحة الثاني",
       title: "حلقة المنصّات",
       sub: "جرجر الأسطوانة. كل منصّة نخدمو معاها تدور حول نقطة التركيز. اختار واحدة باش تحضّر الخزنة.",
       selected: "المنصّة المختارة",
@@ -329,7 +329,7 @@ export const dict = {
     },
 
     floor: {
-      eyebrow: "العالم الثالث",
+      eyebrow: "الصفحة الثالث",
       title: "الأرضية الرقمية",
       manifestoA: "أحنا اللي واقفين شامخين فوق هاذي الأرضية",
       manifestoB: "ما نبيعوش وعود.",
@@ -351,7 +351,7 @@ export const dict = {
     },
 
     calc: {
-      eyebrow: "العالم الرابع",
+      eyebrow: "الصفحة الرابع",
       title: "مكتب التحكّم في الصرف",
       sub: "أدخل المبلغ. الدرجة تتحدّد وحدها.",
       youSend: "تبعث",

@@ -31,7 +31,7 @@ export function WorldVault({ active }: { active: boolean }) {
     <section aria-label={t.nav.vault} className="relative h-full w-full overflow-hidden">
       <div
         data-scroll-guard
-        className="relative z-10 h-full w-full overflow-y-auto px-5 pb-16 pt-28 sm:px-10 sm:pt-32"
+        className="relative z-10 h-full w-full overflow-x-hidden overflow-y-auto overscroll-contain px-4 pb-[max(7rem,env(safe-area-inset-bottom))] pt-[max(7.5rem,env(safe-area-inset-top))] sm:px-10 sm:pb-20 sm:pt-32"
       >
         <div className="mx-auto flex w-full max-w-5xl flex-col gap-8">
           {/* heading */}

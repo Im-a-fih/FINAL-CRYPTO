@@ -93,7 +93,8 @@ export function WorldHero({ active }: { active: boolean }) {
   return (
     <section
       aria-label={t.nav.origin}
-      className="relative flex h-full w-full items-center justify-center overflow-hidden px-5 pb-[max(5rem,env(safe-area-inset-bottom))] pt-[max(6.5rem,env(safe-area-inset-top))] sm:px-10 sm:py-0"
+      data-scroll-guard
+      className="relative flex h-full w-full items-center justify-center overflow-x-hidden overflow-y-auto overscroll-contain px-4 pb-[max(6.5rem,env(safe-area-inset-bottom))] pt-[max(7.5rem,env(safe-area-inset-top))] sm:overflow-hidden sm:px-10 sm:py-0"
     >
       {/* holographic wireframe centrepiece */}
       <div
@@ -150,8 +151,8 @@ export function WorldHero({ active }: { active: boolean }) {
               {OUTER.map((p, i) => (
                 <motion.rect
                   key={`ov-${i}`}
-                  x={p[0] - 2.5}
-                  y={p[1] - 2.5}
+                  x={(p[0] - 2.5).toFixed(2)}
+                  y={(p[1] - 2.5).toFixed(2)}
                   width="5"
                   height="5"
                   fill="#D4AF37"

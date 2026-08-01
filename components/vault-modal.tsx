@@ -127,7 +127,7 @@ export function VaultModal() {
             role="dialog"
             aria-modal="true"
             aria-label={t.modal.title}
-            className="relative flex max-h-[100dvh] w-full max-w-2xl flex-col border border-border bg-card pb-[env(safe-area-inset-bottom)] md:max-h-[calc(100dvh-4rem)] md:bg-background/80 md:pb-0 md:backdrop-blur-2xl"
+            className="relative flex h-[100dvh] max-h-[100dvh] w-full max-w-2xl flex-col overflow-hidden border border-border bg-card pb-[env(safe-area-inset-bottom)] md:h-auto md:max-h-[calc(100dvh-4rem)] md:bg-background/80 md:pb-0 md:backdrop-blur-2xl"
             initial={{ scale: 0, rotateX: -28, opacity: 0 }}
             animate={{ scale: 1, rotateX: 0, opacity: 1 }}
             exit={{ scale: 0.2, rotateX: 22, opacity: 0 }}

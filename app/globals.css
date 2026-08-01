@@ -55,6 +55,22 @@
     text-rendering: optimizeLegibility;
   }
 
+  button,
+  a,
+  input,
+  select {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  img,
+  svg {
+    max-width: 100%;
+  }
+
+  html[dir="rtl"] body {
+    font-family: var(--font-arabic), var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  }
+
   /* Hide native scrollbars — navigation is driven by the spatial engine */
   ::-webkit-scrollbar {
     width: 0;
@@ -210,6 +226,14 @@
   .mobile-world {
     min-height: 100svh;
     height: 100dvh;
+    overflow-x: clip;
+  }
+
+  button,
+  a,
+  select,
+  input {
+    touch-action: manipulation;
   }
 
   .mobile-snap-rail {
@@ -239,6 +263,10 @@
   .mobile-snap-rail {
     margin-top: 0.5rem;
     padding-block: 0.5rem;
+  }
+
+  .mobile-world h2 {
+    font-size: clamp(1.75rem, 8vw, 2.5rem);
   }
 }
 

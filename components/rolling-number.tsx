@@ -19,8 +19,9 @@ export function RollingNumber({
 
   return (
     <span
-      className={`inline-flex overflow-hidden font-mono tabular leading-none ${className}`}
+      className={`inline-flex overflow-hidden font-mono tabular leading-none [unicode-bidi:isolate] ${className}`}
       style={{ lineHeight: 1.06 }}
+      dir="ltr"
       aria-label={value}
     >
       {glyphs.map((glyph, i) => {

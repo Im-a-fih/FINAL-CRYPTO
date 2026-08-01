@@ -88,7 +88,7 @@ export function WorldRing({ active }: { active: boolean }) {
                 onClick={() => setPlatform(entry.id)}
                 onDoubleClick={() => { setPlatform(entry.id); goTo(3) }}
                 aria-pressed={armed}
-                className="relative flex h-[min(52vh,25rem)] w-[min(78vw,19rem)] shrink-0 snap-center flex-col border bg-card p-3 text-start active:scale-[0.97]"
+                className="relative flex h-[min(48dvh,25rem)] min-h-48 w-[min(78vw,19rem)] shrink-0 snap-center flex-col border bg-card p-3 text-start active:scale-[0.97]"
                 animate={armed ? { y: -8, scale: 1, borderColor: "#d4af37" } : { y: 0, scale: 0.94, borderColor: "#1a1a1a" }}
                 transition={{ type: "spring", stiffness: 320, damping: 22, delay: i * 0.025 }}
               >
@@ -285,6 +285,7 @@ function RingCard({
         type="button"
         onClick={() => onSelect(entry.id, index)}
         aria-label={entry.name}
+        suppressHydrationWarning
         className="relative block h-full w-full border border-border bg-black/60 p-4 text-start backface-hidden backdrop-blur-2xl"
         style={{ scale, opacity, filter }}
       >

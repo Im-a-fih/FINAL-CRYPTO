@@ -20,7 +20,7 @@ export function TravelRail() {
       className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex flex-col items-center gap-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:pb-6"
       dir={isRtl ? "rtl" : "ltr"}
     >
-      <div className="pointer-events-auto flex items-center gap-2 rounded-full border border-border bg-black/60 px-3 py-2 backdrop-blur-2xl">
+      <div className="pointer-events-auto flex max-w-[calc(100vw-1rem)] items-center gap-1 rounded-full border border-border bg-black/60 px-2 py-1.5 shadow-2xl backdrop-blur-2xl sm:gap-2 sm:px-3 sm:py-2">
         {WORLDS.map((world, i) => {
           const isActive = i === index
           return (
@@ -51,7 +51,10 @@ export function TravelRail() {
         })}
       </div>
 
-      <p className="hidden micro-label sm:block">{t.hud.scrollHint}</p>
+      <p className="micro-label max-w-[calc(100vw-2rem)] text-center">
+        <span className="sm:hidden">{`${t.hud.world} ${fmt(index + 1)} ${t.hud.of} ${fmt(WORLDS.length)}`}</span>
+        <span className="hidden sm:inline">{t.hud.scrollHint}</span>
+      </p>
     </div>
   )
 }

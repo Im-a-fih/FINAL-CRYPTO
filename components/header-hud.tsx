@@ -14,8 +14,8 @@ export function HeaderHud() {
 
   return (
     <header
-      className={`fixed top-4 z-[90] flex flex-col gap-3 sm:top-6 ${
-        isRtl ? "right-4 items-end sm:right-8" : "left-4 items-start sm:left-8"
+      className={`fixed top-[max(0.75rem,env(safe-area-inset-top))] z-[90] flex max-w-[calc(100vw-1.5rem)] flex-col gap-2 sm:top-6 sm:gap-3 ${
+        isRtl ? "right-3 items-end sm:right-8" : "left-3 items-start sm:left-8"
       }`}
       style={{ perspective: "800px" }}
     >
