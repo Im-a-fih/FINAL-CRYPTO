@@ -11,7 +11,7 @@
   },
   "dependencies": {
     "@im-a-fih/rtl-i18n-react": "*",
-    "framer-motion": "^12.23.12",
+    "framer-motion": "^15.0.3",
     "lucide-react": "^0.469.0",
     "next": "^16.2.12",
     "react": "^19.2.0",
