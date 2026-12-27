@@ -1,0 +1,58 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # required for npm provenance / OIDC trusted publishing
+
+jobs:
+  publish:
+    name: Verify and publish @im-a-fih/rtl-i18n-react
+    runs-on: ubuntu-latest
+    environment: npm
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify tag matches package version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          PKG_VERSION=$(node -p "require('./packages/rtl-i18n/package.json').version")
+          TAG_VERSION="${GITHUB_REF_NAME#v}"
+          if [ "$PKG_VERSION" != "$TAG_VERSION" ]; then
+            echo "Tag $TAG_VERSION does not match package version $PKG_VERSION" >&2
+            exit 1
+          fi
+
+      - name: Run full verification
+        run: npm run check
+
+      - name: Inspect package tarball
+        run: npm pack --dry-run -w @im-a-fih/rtl-i18n-react
+
+      # Preferred: OIDC trusted publishing configured on npmjs.com for this
+      # repository and workflow. If NPM_TOKEN is configured instead, it is used.
+      - name: Publish to npm with provenance
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -n "$NODE_AUTH_TOKEN" ]; then
+            npm publish -w @im-a-fih/rtl-i18n-react --access public --provenance
+          else
+            unset NODE_AUTH_TOKEN
+            npm publish -w @im-a-fih/rtl-i18n-react --access public --provenance
+          fi

@@ -1,27 +1,22 @@
 {
-  "name": "rechargetn",
-  "version": "0.1.0",
+  "name": "rtl-i18n-workspace",
+  "version": "1.0.0",
   "private": true,
+  "description": "Workspace for @im-a-fih/rtl-i18n-react and its reference RECHARGETN OTC desk application",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "next lint"
+    "build": "npm run build -w @im-a-fih/rtl-i18n-react && npm run build -w rechargetn-web",
+    "build:lib": "npm run build -w @im-a-fih/rtl-i18n-react",
+    "build:app": "npm run build -w rechargetn-web",
+    "test": "npm run test -w @im-a-fih/rtl-i18n-react",
+    "test:watch": "npm run test:watch -w @im-a-fih/rtl-i18n-react",
+    "typecheck": "npm run typecheck -w @im-a-fih/rtl-i18n-react && npm run typecheck -w rechargetn-web",
+    "check": "npm run typecheck && npm run test && npm run build"
   },
-  "dependencies": {
-    "framer-motion": "^12.23.12",
-    "lucide-react": "^0.469.0",
-    "next": "^16.2.12",
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0"
-  },
-  "devDependencies": {
-    "@tailwindcss/postcss": "^4.1.9",
-    "@types/node": "^22",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "postcss": "^8.5",
-    "tailwindcss": "^4.1.9",
-    "typescript": "^5.7.3"
+  "engines": {
+    "node": ">=20"
   }
 }

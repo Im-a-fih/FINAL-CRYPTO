@@ -1,5 +1,14 @@
+import path from "node:path"
+import { fileURLToPath } from "node:url"
+
+const appRoot = path.dirname(fileURLToPath(import.meta.url))
+// Pin Turbopack to the npm workspace root so hoisted dependencies (next, react)
+// resolve deterministically and ambient lockfiles higher up are not detected.
+const workspaceRoot = path.resolve(appRoot, '..', '..')
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  turbopack: { root: workspaceRoot },
   async headers() {
     return [
       {
