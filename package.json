@@ -14,7 +14,7 @@
     "test": "npm run test -w @im-a-fih/rtl-i18n-react",
     "test:watch": "npm run test:watch -w @im-a-fih/rtl-i18n-react",
     "typecheck": "npm run typecheck -w @im-a-fih/rtl-i18n-react && npm run typecheck -w rechargetn-web",
-    "check": "npm run typecheck && npm run test && npm run build"
+    "check": "npm run build:lib && npm run typecheck && npm run test && npm run build"
   },
   "engines": {
     "node": ">=20"
