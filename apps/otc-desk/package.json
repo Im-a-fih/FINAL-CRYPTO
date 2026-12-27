@@ -12,7 +12,7 @@
   "dependencies": {
     "@im-a-fih/rtl-i18n-react": "*",
     "framer-motion": "^12.23.12",
-    "lucide-react": "^0.469.0",
+    "lucide-react": "^0.577.0",
     "next": "^16.2.12",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
